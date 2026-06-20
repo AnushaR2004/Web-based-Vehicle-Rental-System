@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - VehicleRent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-car me-2"></i>VehicleRent
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="fas fa-credit-card me-2"></i>Payment Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Booking Summary -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5>Booking Summary</h5>
+                                <div id="paymentSummary">
+                                    <!-- Booking details will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Payment Amount</h5>
+                                <div class="text-center">
+                                    <h2 class="text-success" id="totalAmount">₹0</h2>
+                                    <p class="text-muted">Total Amount to Pay</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="mb-4">
+                            <h5>Select Payment Method</h5>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="credit" checked>
+                                        <label class="form-check-label" for="creditCard">
+                                            <i class="fas fa-credit-card text-primary me-2"></i>Credit/Debit Card
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="upi" value="upi">
+                                        <label class="form-check-label" for="upi">
+                                            <i class="fas fa-mobile-alt text-success me-2"></i>UPI
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="paymentMethod" id="netbanking" value="netbanking">
+                                        <label class="form-check-label" for="netbanking">
+                                            <i class="fas fa-university text-info me-2"></i>Net Banking
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Credit Card Form -->
+                        <div id="creditCardForm" class="payment-form">
+                            <h6>Credit/Debit Card Details</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="cardNumber" class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="expiryDate" class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="cvv" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="cardName" class="form-label">Cardholder Name</label>
+                                    <input type="text" class="form-control" id="cardName" placeholder="John Doe">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="cardEmail" class="form-label">Email for Receipt</label>
+                                    <input type="email" class="form-control" id="cardEmail" placeholder="john@example.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UPI Form -->
+                        <div id="upiForm" class="payment-form" style="display: none;">
+                            <h6>UPI Payment</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="upiId" class="form-label">UPI ID</label>
+                                    <input type="text" class="form-control" id="upiId" placeholder="john@upi">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="upiEmail" class="form-label">Email for Receipt</label>
+                                    <input type="email" class="form-control" id="upiEmail" placeholder="john@example.com">
+                                </div>
+                            </div>
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                You will receive a payment link on your registered mobile number.
+                            </div>
+                        </div>
+
+                        <!-- Net Banking Form -->
+                        <div id="netbankingForm" class="payment-form" style="display: none;">
+                            <h6>Net Banking</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="bankName" class="form-label">Select Bank</label>
+                                    <select class="form-select" id="bankName">
+                                        <option value="">Choose your bank</option>
+                                        <option value="sbi">State Bank of India</option>
+                                        <option value="hdfc">HDFC Bank</option>
+                                        <option value="icici">ICICI Bank</option>
+                                        <option value="axis">Axis Bank</option>
+                                        <option value="kotak">Kotak Mahindra Bank</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="netbankingEmail" class="form-label">Email for Receipt</label>
+                                    <input type="email" class="form-control" id="netbankingEmail" placeholder="john@example.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Security -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="paymentTerms" required>
+                                <label class="form-check-label" for="paymentTerms">
+                                    I agree to the <a href="#" class="text-primary">Payment Terms</a> and confirm that my payment information is secure
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Buttons -->
+                        <div class="d-flex gap-3">
+                            <button type="button" class="btn btn-primary btn-lg" onclick="processPayment()">
+                                <i class="fas fa-lock me-2"></i>Pay Securely
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="window.history.back()">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div class="modal fade" id="paymentSuccessModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>Payment Successful!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h4>Booking Confirmed!</h4>
+                        <p>Your vehicle booking has been successfully confirmed.</p>
+                        <div id="bookingConfirmation">
+                            <!-- Booking details will be shown here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="downloadReceipt()">
+                        <i class="fas fa-download me-2"></i>Download Receipt
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="window.location.href='vehicles.html'">
+                        <i class="fas fa-home me-2"></i>Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html> 

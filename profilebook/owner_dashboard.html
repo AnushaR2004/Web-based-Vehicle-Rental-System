@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - VehicleRent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-car me-2"></i>VehicleRent
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="vehicles.html">Browse Vehicles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="owner_dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logout()">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Dashboard Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2><i class="fas fa-tachometer-alt text-primary me-2"></i>Owner Dashboard</h2>
+                <p class="text-muted">Manage your vehicles and bookings</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-motorcycle fa-2x text-primary mb-2"></i>
+                        <h4 id="totalVehicles">3</h4>
+                        <p class="text-muted">Total Vehicles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-calendar-check fa-2x text-warning mb-2"></i>
+                        <h4 id="pendingBookings">2</h4>
+                        <p class="text-muted">Pending Bookings</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                        <h4 id="confirmedBookings">5</h4>
+                        <p class="text-muted">Confirmed Bookings</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-rupee-sign fa-2x text-info mb-2"></i>
+                        <h4 id="totalEarnings">₹2,500</h4>
+                        <p class="text-muted">Total Earnings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Quick Actions</h5>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVehicleModal">
+                                <i class="fas fa-plus me-2"></i>Add New Vehicle
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="viewAllBookings()">
+                                <i class="fas fa-list me-2"></i>View All Bookings
+                            </button>
+                            <button class="btn btn-outline-success" onclick="exportData()">
+                                <i class="fas fa-download me-2"></i>Export Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Vehicles Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-motorcycle me-2"></i>My Vehicles</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle</th>
+                                        <th>Type</th>
+                                        <th>Condition</th>
+                                        <th>Daily Rate</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vehiclesTableBody">
+                                    <!-- Vehicle rows will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Bookings Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-calendar me-2"></i>Recent Bookings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Vehicle</th>
+                                        <th>Dates</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingsTableBody">
+                                    <!-- Booking rows will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Vehicle Modal -->
+    <div class="modal fade" id="addVehicleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Vehicle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addVehicleForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleType" class="form-label">Vehicle Type</label>
+                                <select class="form-select" id="vehicleType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="2-wheeler">2-Wheeler</option>
+                                    <option value="4-wheeler">4-Wheeler</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleBrand" class="form-label">Brand</label>
+                                <input type="text" class="form-control" id="vehicleBrand" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleModel" class="form-label">Model</label>
+                                <input type="text" class="form-control" id="vehicleModel" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleCondition" class="form-label">Condition</label>
+                                <select class="form-select" id="vehicleCondition" required>
+                                    <option value="">Select Condition</option>
+                                    <option value="Excellent">Excellent</option>
+                                    <option value="Good">Good</option>
+                                    <option value="Fair">Fair</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleMileage" class="form-label">Mileage (km)</label>
+                                <input type="number" class="form-control" id="vehicleMileage" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleDailyRate" class="form-label">Daily Rate (₹)</label>
+                                <input type="number" class="form-control" id="vehicleDailyRate" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="vehicleFeatures" class="form-label">Features</label>
+                            <textarea class="form-control" id="vehicleFeatures" rows="3" placeholder="Enter vehicle features..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="vehicleImage" class="form-label">Vehicle Image</label>
+                            <input type="file" class="form-control" id="vehicleImage" accept="image/*">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addVehicle()">Add Vehicle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Action Modal -->
+    <div class="modal fade" id="bookingActionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Booking Action</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to <span id="actionType">confirm</span> this booking?</p>
+                    <div id="bookingDetails"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" id="confirmAction">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Owner Dashboard specific JavaScript
+        let ownerVehicles = [];
+        let ownerBookings = [];
+
+        // Sample data for owner dashboard
+        function loadOwnerData() {
+            ownerVehicles = [
+                {
+                    id: 1,
+                    type: '2-wheeler',
+                    brand: 'Honda',
+                    model: 'Activa',
+                    condition: 'Good',
+                    dailyRate: 300,
+                    status: 'Available'
+                },
+                {
+                    id: 2,
+                    type: '4-wheeler',
+                    brand: 'Maruti',
+                    model: 'Swift',
+                    condition: 'Excellent',
+                    dailyRate: 800,
+                    status: 'Booked'
+                }
+            ];
+
+            ownerBookings = [
+                {
+                    id: 1,
+                    customer: 'John Doe',
+                    vehicle: 'Honda Activa',
+                    startDate: '2024-01-15',
+                    endDate: '2024-01-17',
+                    amount: 900,
+                    status: 'pending'
+                },
+                {
+                    id: 2,
+                    customer: 'Jane Smith',
+                    vehicle: 'Maruti Swift',
+                    startDate: '2024-01-20',
+                    endDate: '2024-01-22',
+                    amount: 2400,
+                    status: 'confirmed'
+                }
+            ];
+
+            displayOwnerVehicles();
+            displayOwnerBookings();
+        }
+
+        function displayOwnerVehicles() {
+            const tbody = document.getElementById('vehiclesTableBody');
+            tbody.innerHTML = '';
+
+            ownerVehicles.forEach(vehicle => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${vehicle.brand} ${vehicle.model}</strong></td>
+                    <td><span class="badge bg-primary">${vehicle.type}</span></td>
+                    <td><span class="badge bg-secondary">${vehicle.condition}</span></td>
+                    <td>₹${vehicle.dailyRate}/day</td>
+                    <td><span class="badge ${vehicle.status === 'Available' ? 'bg-success' : 'bg-warning'}">${vehicle.status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" onclick="editVehicle(${vehicle.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteVehicle(${vehicle.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function displayOwnerBookings() {
+            const tbody = document.getElementById('bookingsTableBody');
+            tbody.innerHTML = '';
+
+            ownerBookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${booking.customer}</td>
+                    <td>${booking.vehicle}</td>
+                    <td>${booking.startDate} to ${booking.endDate}</td>
+                    <td>₹${booking.amount}</td>
+                    <td><span class="badge status-${booking.status}">${booking.status}</span></td>
+                    <td>
+                        ${booking.status === 'pending' ? `
+                            <button class="btn btn-sm btn-success" onclick="approveBooking(${booking.id})">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="rejectBooking(${booking.id})">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function addVehicle() {
+            const form = document.getElementById('addVehicleForm');
+            const formData = new FormData(form);
+            
+            // Simple validation
+            const type = document.getElementById('vehicleType').value;
+            const brand = document.getElementById('vehicleBrand').value;
+            const model = document.getElementById('vehicleModel').value;
+            
+            if (!type || !brand || !model) {
+                showAlert('Please fill all required fields', 'danger');
+                return;
+            }
+
+            // Add new vehicle to the list
+            const newVehicle = {
+                id: ownerVehicles.length + 1,
+                type: type,
+                brand: brand,
+                model: model,
+                condition: document.getElementById('vehicleCondition').value,
+                dailyRate: parseInt(document.getElementById('vehicleDailyRate').value),
+                status: 'Available'
+            };
+
+            ownerVehicles.push(newVehicle);
+            displayOwnerVehicles();
+            
+            // Close modal and show success message
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addVehicleModal'));
+            modal.hide();
+            showAlert('Vehicle added successfully!', 'success');
+            
+            // Reset form
+            form.reset();
+        }
+
+        function editVehicle(vehicleId) {
+            showAlert('Edit functionality will be implemented in Sprint II', 'info');
+        }
+
+        function deleteVehicle(vehicleId) {
+            if (confirm('Are you sure you want to delete this vehicle?')) {
+                ownerVehicles = ownerVehicles.filter(v => v.id !== vehicleId);
+                displayOwnerVehicles();
+                showAlert('Vehicle deleted successfully!', 'success');
+            }
+        }
+
+        function approveBooking(bookingId) {
+            const booking = ownerBookings.find(b => b.id === bookingId);
+            if (booking) {
+                booking.status = 'confirmed';
+                displayOwnerBookings();
+                showAlert('Booking approved successfully! Email notification sent to customer.', 'success');
+                
+                // Simulate email notification
+                setTimeout(() => {
+                    showAlert('Email notification sent to ' + booking.customer, 'info');
+                }, 1000);
+            }
+        }
+
+        function rejectBooking(bookingId) {
+            const booking = ownerBookings.find(b => b.id === bookingId);
+            if (booking) {
+                booking.status = 'cancelled';
+                displayOwnerBookings();
+                showAlert('Booking rejected successfully!', 'success');
+            }
+        }
+
+        function viewAllBookings() {
+            showAlert('View all bookings functionality will be implemented in Sprint II', 'info');
+        }
+
+        function exportData() {
+            showAlert('Export functionality will be implemented in Sprint II', 'info');
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOwnerData();
+        });
+    </script>
+</body>
+</html> 
